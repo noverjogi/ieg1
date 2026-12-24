@@ -54,7 +54,7 @@
         <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">서브 문구</label><input data-k="heroSub" value="{{ d.heroSub }}" onInput="{{ onField }}" placeholder="예: IEG와 함께 성장할 새로운 인재를 찾습니다!" style="width:100%;padding:10px 12px;border:1px solid #e3e3e6;border-radius:8px;font-size:13px;color:#333;" /></div>
         <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">모집 직무 태그</label><input data-k="jobHeadline" value="{{ d.jobHeadline }}" onInput="{{ onField }}" placeholder="예: 스마트팩토리 제어설계 엔지니어 채용" style="width:100%;padding:10px 12px;border:1px solid #e3e3e6;border-radius:8px;font-size:13px;color:#333;" /></div>
         <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">기술 키워드 (쉼표로 구분)</label><input data-k="heroTags" value="{{ d.heroTags }}" onInput="{{ onField }}" placeholder="SMART FACTORY, ROBOT, AI" style="width:100%;padding:10px 12px;border:1px solid #e3e3e6;border-radius:8px;font-size:13px;color:#333;" /></div>
-        <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">HERO 이미지 (선택)</label><input type="file" accept="image/*" data-k="heroImg" onChange="{{ onImg }}" style="width:100%;font-size:12px;color:#666;" /></div>
+        <div><div style="display:flex;justify-content:space-between;align-items:center;min-height:24px;margin-bottom:5px;"><label style="font-size:11px;font-weight:700;color:#777;">타이틀 배경 이미지 (선택)</label><sc-if value="{{ hasImg.heroImg }}" hint-placeholder-val=""><button type="button" data-k="heroImg" onClick="{{ removeImg }}" style="padding:4px 10px;border:1px solid #f3c6c6;border-radius:100px;background:#fff;color:#d64545;font-size:11px;font-weight:700;cursor:pointer;">이미지 삭제</button></sc-if></div><input type="file" accept="image/*" data-k="heroImg" onChange="{{ onImg }}" style="width:100%;font-size:12px;color:#666;" /></div>
       </div>
       </sc-if>
     </section>
@@ -71,7 +71,7 @@
         <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">헤드라인</label><input data-k="aboutHeadline" value="{{ d.aboutHeadline }}" onInput="{{ onField }}" placeholder="예: IEG는 미래 산업 기술 전문 기업입니다" style="width:100%;padding:10px 12px;border:1px solid #e3e3e6;border-radius:8px;font-size:13px;color:#333;" /></div>
         <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">회사 소개 본문</label><textarea data-k="aboutBody" onInput="{{ onField }}" value="{{ d.aboutBody }}" placeholder="회사 소개 문구를 입력하세요." style="width:100%;min-height:90px;padding:10px 12px;border:1px solid #e3e3e6;border-radius:8px;font-size:13px;color:#333;line-height:1.5;"></textarea></div>
         <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">사업 분야 키워드 (쉼표로 구분)</label><input data-k="bizKeywords" value="{{ d.bizKeywords }}" onInput="{{ onField }}" placeholder="SMART FACTORY, ROBOT, AUTOMATION" style="width:100%;padding:10px 12px;border:1px solid #e3e3e6;border-radius:8px;font-size:13px;color:#333;" /></div>
-        <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">회사 소개 이미지 (선택)</label><input type="file" accept="image/*" data-k="aboutImg" onChange="{{ onImg }}" style="width:100%;font-size:12px;color:#666;" /></div>
+        <div><div style="display:flex;justify-content:space-between;align-items:center;min-height:24px;margin-bottom:5px;"><label style="font-size:11px;font-weight:700;color:#777;">회사 소개 이미지 (선택)</label><sc-if value="{{ hasImg.aboutImg }}" hint-placeholder-val=""><button type="button" data-k="aboutImg" onClick="{{ removeImg }}" style="padding:4px 10px;border:1px solid #f3c6c6;border-radius:100px;background:#fff;color:#d64545;font-size:11px;font-weight:700;cursor:pointer;">이미지 삭제</button></sc-if></div><input type="file" accept="image/*" data-k="aboutImg" onChange="{{ onImg }}" style="width:100%;font-size:12px;color:#666;" /></div>
       </div>
       </sc-if>
     </section>
@@ -127,10 +127,10 @@
       <div style="padding:0 22px 20px;display:flex;flex-direction:column;gap:12px;">
         <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">섹션 탭 제목</label><input data-k="workspaceTab" value="{{ d.workspaceTab }}" onInput="{{ onField }}" placeholder="예: 근무 공간" style="width:100%;padding:10px 12px;border:1px solid #e3e3e6;border-radius:8px;font-size:13px;color:#333;" /></div>
         <div style="font-size:11px;font-weight:800;color:#999;line-height:1.4;">이미지 4장이 2×2로 같은 크기로 배치됩니다 (가로 방향, 1200px 이상 권장)</div>
-        <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">이미지 1 (좌상)</label><input type="file" accept="image/*" data-k="workspaceImg1" onChange="{{ onImg }}" style="width:100%;font-size:12px;color:#666;" /></div>
-        <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">이미지 2 (우상)</label><input type="file" accept="image/*" data-k="workspaceImg2" onChange="{{ onImg }}" style="width:100%;font-size:12px;color:#666;" /></div>
-        <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">이미지 3 (좌하)</label><input type="file" accept="image/*" data-k="workspaceImg3" onChange="{{ onImg }}" style="width:100%;font-size:12px;color:#666;" /></div>
-        <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">이미지 4 (우하)</label><input type="file" accept="image/*" data-k="workspaceImg4" onChange="{{ onImg }}" style="width:100%;font-size:12px;color:#666;" /></div>
+        <div><div style="display:flex;justify-content:space-between;align-items:center;min-height:24px;margin-bottom:5px;"><label style="font-size:11px;font-weight:700;color:#777;">이미지 1 (좌상)</label><sc-if value="{{ hasImg.workspaceImg1 }}" hint-placeholder-val=""><button type="button" data-k="workspaceImg1" onClick="{{ removeImg }}" style="padding:4px 10px;border:1px solid #f3c6c6;border-radius:100px;background:#fff;color:#d64545;font-size:11px;font-weight:700;cursor:pointer;">이미지 삭제</button></sc-if></div><input type="file" accept="image/*" data-k="workspaceImg1" onChange="{{ onImg }}" style="width:100%;font-size:12px;color:#666;" /></div>
+        <div><div style="display:flex;justify-content:space-between;align-items:center;min-height:24px;margin-bottom:5px;"><label style="font-size:11px;font-weight:700;color:#777;">이미지 2 (우상)</label><sc-if value="{{ hasImg.workspaceImg2 }}" hint-placeholder-val=""><button type="button" data-k="workspaceImg2" onClick="{{ removeImg }}" style="padding:4px 10px;border:1px solid #f3c6c6;border-radius:100px;background:#fff;color:#d64545;font-size:11px;font-weight:700;cursor:pointer;">이미지 삭제</button></sc-if></div><input type="file" accept="image/*" data-k="workspaceImg2" onChange="{{ onImg }}" style="width:100%;font-size:12px;color:#666;" /></div>
+        <div><div style="display:flex;justify-content:space-between;align-items:center;min-height:24px;margin-bottom:5px;"><label style="font-size:11px;font-weight:700;color:#777;">이미지 3 (좌하)</label><sc-if value="{{ hasImg.workspaceImg3 }}" hint-placeholder-val=""><button type="button" data-k="workspaceImg3" onClick="{{ removeImg }}" style="padding:4px 10px;border:1px solid #f3c6c6;border-radius:100px;background:#fff;color:#d64545;font-size:11px;font-weight:700;cursor:pointer;">이미지 삭제</button></sc-if></div><input type="file" accept="image/*" data-k="workspaceImg3" onChange="{{ onImg }}" style="width:100%;font-size:12px;color:#666;" /></div>
+        <div><div style="display:flex;justify-content:space-between;align-items:center;min-height:24px;margin-bottom:5px;"><label style="font-size:11px;font-weight:700;color:#777;">이미지 4 (우하)</label><sc-if value="{{ hasImg.workspaceImg4 }}" hint-placeholder-val=""><button type="button" data-k="workspaceImg4" onClick="{{ removeImg }}" style="padding:4px 10px;border:1px solid #f3c6c6;border-radius:100px;background:#fff;color:#d64545;font-size:11px;font-weight:700;cursor:pointer;">이미지 삭제</button></sc-if></div><input type="file" accept="image/*" data-k="workspaceImg4" onChange="{{ onImg }}" style="width:100%;font-size:12px;color:#666;" /></div>
       </div>
       </sc-if>
     </section>
@@ -210,6 +210,8 @@
 
       <!-- HERO -->
       <section style="position:relative;background:radial-gradient(120% 90% at 50% 0%,#16205A 0%,#0B1030 60%,#070A22 100%);border-radius:22px;padding:80px 44px 76px;overflow:hidden;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:center;">
+        <!-- 업로드한 배경 이미지 (없으면 기본 남색 배경) -->
+        {{ heroBgEl }}
         <!-- 회로 그리드 -->
         <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(120,160,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.10) 1px,transparent 1px);background-size:34px 34px;z-index:0;"></div>
         <!-- 타이틀 스포트라이트 -->
@@ -224,16 +226,13 @@
         <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;">
           <img src="assets/ieg-logo.png" alt="IEG" style="height:74px;width:auto;object-fit:contain;display:block;margin-bottom:26px;" />
           <div style="position:relative;margin:0;display:flex;flex-direction:column;align-items:center;">
-            <div style="font-size:56px;font-weight:900;line-height:1.05;letter-spacing:-.03em;background:linear-gradient(180deg,#C9D9FF,#8FB2FF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px;">{{ d.recruitLabel }}</div>
+            <div data-png-color="#AFC7FF" style="font-size:56px;font-weight:900;line-height:1.05;letter-spacing:-.03em;background:linear-gradient(180deg,#C9D9FF,#8FB2FF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px;">{{ d.recruitLabel }}</div>
             <sc-if value="{{ titleLead }}" hint-placeholder-val="직원 채용 공고">
-            <h1 style="margin:0;font-size:96px;font-weight:900;line-height:1.08;letter-spacing:-.05em;white-space:pre-line;color:#fff;background:linear-gradient(180deg,#ffffff 0%,#B9CEFF 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">{{ d.mainTitle }}</h1>
+            <h1 data-png-color="#ffffff" style="margin:0;font-size:96px;font-weight:900;line-height:1.08;letter-spacing:-.05em;white-space:pre-line;color:#fff;background:linear-gradient(180deg,#ffffff 0%,#B9CEFF 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">{{ d.mainTitle }}</h1>
             </sc-if>
             <div style="margin-top:24px;width:150px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#3B7CFF,transparent);"></div>
           </div>
           <p style="margin:26px auto 0;font-size:22px;font-weight:600;color:#AFC7FF;letter-spacing:-.01em;max-width:600px;line-height:1.5;">{{ d.heroSub }}</p>
-          <sc-if value="{{ heroImgSrc }}" hint-placeholder-val="">
-            <div style="margin:32px auto 0;width:100%;border-radius:18px;overflow:hidden;height:280px;border:1px solid rgba(120,160,255,.25);">{{ heroImgEl }}</div>
-          </sc-if>
           <sc-if value="{{ d.jobHeadline }}" hint-placeholder-val="">
           <div style="margin-top:28px;display:flex;justify-content:center;">
             <div style="display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(120,160,255,.3);border-radius:100px;padding:11px 24px;">
@@ -443,6 +442,8 @@ const DEFAULTS = () => ({
   applyMethod: '사람인 지원',
 });
 
+const IMG_KEYS = ['heroImg', 'aboutImg', 'workspaceImg1', 'workspaceImg2', 'workspaceImg3', 'workspaceImg4'];
+
 const ICONS = {
   incentive: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v3a5 5 0 0 1-10 0z"/><path d="M7 5H4v1a3 3 0 0 0 3 3M17 5h3v1a3 3 0 0 1-3 3"/><path d="M12 12v3.5M9.2 20h5.6M10 20l.5-4.5M14 20l-.5-4.5"/></svg>',
   bonus: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 3.6h6.8l-1.1 3.1H9.7z"/><path d="M14.3 6.7c2.6 1.4 4.1 4.1 4.1 7.7 0 3.9-2.4 5.4-6.4 5.4s-6.4-1.5-6.4-5.4c0-3.6 1.5-6.3 4.1-7.7"/></svg>',
@@ -482,6 +483,18 @@ class Component extends DCLogic {
     r.onload = () => this.setState(s => ({ d: { ...s.d, [k]: r.result } }));
     r.readAsDataURL(file);
   };
+  // 파일 입력칸을 비워야 삭제 후 같은 파일을 다시 골라도 change 이벤트가 발생한다
+  clearFileInputs(keys) {
+    keys.forEach(k => {
+      const el = document.querySelector(`input[type="file"][data-k="${k}"]`);
+      if (el) el.value = '';
+    });
+  }
+  removeImg = (e) => {
+    const k = e.currentTarget.dataset.k;
+    this.clearFileInputs([k]);
+    this.setState(s => ({ d: { ...s.d, [k]: '' } }));
+  };
   addJob = () => this.setState(s => ({ d: { ...s.d, jobs: [...s.d.jobs, { title: '새 직무명', empType: '정규직', career: '신입 / 경력', headcount: '0명', edu: '대졸 이상', duties: '', require: '', prefer: '', location: '' }] } }));
   addStep = () => this.setState(s => ({ d: { ...s.d, steps: [...s.d.steps, { name: '새 단계' }] } }));
   addRevenue = () => this.setState(s => ({ d: { ...s.d, revenue: [...s.d.revenue, { year: '구간', pct: '000%' }] } }));
@@ -489,11 +502,15 @@ class Component extends DCLogic {
     const sec = e.currentTarget.dataset.sec;
     this.setState(s => ({ open: { ...s.open, [sec]: !s.open[sec] } }));
   };
-  reset = () => { if (confirm('초기 예시 데이터로 되돌릴까요?')) this.setState({ d: DEFAULTS() }); };
+  reset = () => {
+    if (!confirm('초기 예시 데이터로 되돌릴까요?')) return;
+    this.clearFileInputs(IMG_KEYS);
+    this.setState({ d: DEFAULTS() });
+  };
 
   exportData = () => {
     const data = JSON.parse(JSON.stringify(this.state.d));
-    ['heroImg', 'aboutImg', 'workspaceImg1', 'workspaceImg2', 'workspaceImg3', 'workspaceImg4'].forEach(k => {
+    IMG_KEYS.forEach(k => {
       if (data[k] && data[k].startsWith('data:')) data[k] = '(업로드된 이미지)';
     });
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -517,6 +534,12 @@ class Component extends DCLogic {
         scale: 3, backgroundColor: '#DFE9FF', useCORS: true, logging: false,
         width: node.offsetWidth, height: node.offsetHeight,
         windowWidth: node.scrollWidth, windowHeight: node.scrollHeight,
+        // html2canvas는 background-clip:text를 못 그려 글자 뒤에 네모가 생긴다. 저장본에서만 단색으로 바꾼다.
+        onclone: (doc) => doc.querySelectorAll('[data-png-color]').forEach(el => {
+          el.style.background = 'none';
+          el.style.color = el.dataset.pngColor;
+          el.style.webkitTextFillColor = el.dataset.pngColor;
+        }),
       });
       const link = document.createElement('a');
       link.download = '아이지 채용 공고.png';
@@ -529,6 +552,16 @@ class Component extends DCLogic {
   imgEl(src) {
     if (!src) return null;
     return React.createElement('img', { src, alt: '', style: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' } });
+  }
+
+  // html2canvas가 object-fit을 지원하지 않아 <img> 대신 background-size:cover로 그린다.
+  // 위에 남색 막을 덮어 어떤 사진이든 흰 글자가 읽히게 한다.
+  heroBgEl(src) {
+    if (!src) return null;
+    const layer = { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 0 };
+    return React.createElement(React.Fragment, null,
+      React.createElement('div', { style: { ...layer, backgroundImage: `url("${src}")`, backgroundSize: 'cover', backgroundPosition: 'center' } }),
+      React.createElement('div', { style: { ...layer, background: 'linear-gradient(180deg,rgba(11,16,48,.55) 0%,rgba(11,16,48,.68) 50%,rgba(7,10,34,.78) 100%)' } }));
   }
 
   iconEl(key) {
@@ -618,7 +651,7 @@ class Component extends DCLogic {
     return {
       d, open, dlLabel: this.state.dl ? '생성 중…' : 'PNG 다운로드',
       poster: this.poster,
-      onField: this.onField, onArr: this.onArr, onImg: this.onImg,
+      onField: this.onField, onArr: this.onArr, onImg: this.onImg, removeImg: this.removeImg,
       removeItem: this.removeItem, addJob: this.addJob, addStep: this.addStep, addRevenue: this.addRevenue,
       toggle: this.toggle, reset: this.reset, downloadPng: this.downloadPng, exportData: this.exportData,
       openBasic: arrow(open.basic), openAbout: arrow(open.about), openNumbers: arrow(open.numbers),
@@ -628,8 +661,9 @@ class Component extends DCLogic {
       titleLead, titleRest,
       growthGraphic: this.buildGrowth(),
       welfareCards, jobCards, stepCards,
-      heroImgSrc: d.heroImg || undefined, aboutImgSrc: d.aboutImg || undefined,
-      heroImgEl: this.imgEl(d.heroImg), aboutImgEl: this.imgEl(d.aboutImg),
+      hasImg: Object.fromEntries(IMG_KEYS.map(k => [k, d[k] ? '1' : ''])),
+      aboutImgSrc: d.aboutImg || undefined,
+      heroBgEl: this.heroBgEl(d.heroImg), aboutImgEl: this.imgEl(d.aboutImg),
       wsImgEls: wsImgs.map(s => this.imgEl(s)), hasWsImgs: wsImgs.length ? '1' : '',
     };
   }
