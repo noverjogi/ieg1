@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>아이지 채용 공고 생성기</title>
 <link rel="icon" type="image/png" href="assets/favicon.png" />
-<script src="./designs.js"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -42,12 +41,6 @@
       <div style="font-size:11px;color:#aaa;margin-top:9px;line-height:1.45;">완성된 오른쪽 공고만 고화질 PNG로 저장됩니다.<br />입력 내용은 데이터 내보내기로 저장·공유할 수 있습니다.</div>
     </div>
 
-    <!-- 디자인 선택 -->
-    <section style="border-bottom:1px solid #eeeef1;padding:16px 22px 18px;">
-      <div style="font-size:13px;font-weight:800;color:#1B2340;margin-bottom:10px;">디자인 선택</div>
-      {{ designPicker }}
-    </section>
-
     <!-- 기본 정보 -->
     <section style="border-bottom:1px solid #eeeef1;">
       <button data-sec="basic" onClick="{{ toggle }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:none;border:none;cursor:pointer;text-align:left;">
@@ -56,7 +49,7 @@
       </button>
       <sc-if value="{{ open.basic }}" hint-placeholder-val="{{ true }}">
       <div style="padding:0 22px 20px;display:flex;flex-direction:column;gap:12px;">
-        <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">상단 라벨</label><input data-k="recruitLabel" value="{{ d.recruitLabel }}" onInput="{{ onField }}" placeholder="예: 2027 (주)아이지 채용" style="width:100%;padding:10px 12px;border:1px solid #e3e3e6;border-radius:8px;font-size:13px;color:#333;" /></div>
+        <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">상단 라벨 (검정 알약)</label><input data-k="recruitLabel" value="{{ d.recruitLabel }}" onInput="{{ onField }}" placeholder="예: 2027 (주)아이지 채용" style="width:100%;padding:10px 12px;border:1px solid #e3e3e6;border-radius:8px;font-size:13px;color:#333;" /></div>
         <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">대형 타이틀 (줄바꿈 가능)</label><textarea data-k="mainTitle" onInput="{{ onField }}" value="{{ d.mainTitle }}" placeholder="예: 미래 산업을 함께 만들 동료" style="width:100%;min-height:66px;padding:10px 12px;border:1px solid #e3e3e6;border-radius:8px;font-size:13px;color:#333;line-height:1.5;"></textarea></div>
         <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">서브 문구</label><input data-k="heroSub" value="{{ d.heroSub }}" onInput="{{ onField }}" placeholder="예: IEG와 함께 성장할 새로운 인재를 찾습니다!" style="width:100%;padding:10px 12px;border:1px solid #e3e3e6;border-radius:8px;font-size:13px;color:#333;" /></div>
         <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">모집 직무 태그</label><input data-k="jobHeadline" value="{{ d.jobHeadline }}" onInput="{{ onField }}" placeholder="예: 스마트팩토리 제어설계 엔지니어 채용" style="width:100%;padding:10px 12px;border:1px solid #e3e3e6;border-radius:8px;font-size:13px;color:#333;" /></div>
@@ -213,10 +206,7 @@
 
   <!-- ============ RIGHT: LIVE POSTER PREVIEW ============ -->
   <main style="flex:1;display:flex;justify-content:center;padding:40px 40px 80px;overflow-x:auto;">
-    <div ref="{{ poster }}" style="width:840px;flex:0 0 840px;align-self:flex-start;">
-    {{ altDesign }}
-    <sc-if value="{{ isNavy }}" hint-placeholder-val="1">
-    <div style="width:840px;background:#DFE9FF;padding:26px;display:flex;flex-direction:column;gap:22px;color:#333333;">
+    <div ref="{{ poster }}" style="width:840px;flex:0 0 840px;background:#DFE9FF;padding:26px;display:flex;flex-direction:column;gap:22px;color:#333333;">
 
       <!-- HERO -->
       <section style="position:relative;background:radial-gradient(120% 90% at 50% 0%,#16205A 0%,#0B1030 60%,#070A22 100%);border-radius:22px;padding:80px 44px 76px;overflow:hidden;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:center;">
@@ -396,21 +386,18 @@
       </section>
 
     </div>
-    </sc-if>
-    </div>
   </main>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 const DEFAULTS = () => ({
-  design: 'navy', // designs.js의 id
   recruitLabel: '2027년 아이지',
   mainTitle: '직원 채용 공고',
   heroSub: '(주)아이지에서 크리에이티브한 인재를 기다립니다',
   jobHeadline: '',
   heroTags: '',
   heroImg: 'assets/ieg-hero.png',
-  imgFit: {}, // '디자인:이미지'별 { z: 크기(%), x: 좌우(%), y: 상하(%) }
+  imgFit: {}, // 이미지별 { z: 크기(%), x: 좌우(%), y: 상하(%) }
   aboutTab: '우리 회사는요?',
   aboutHeadline: "아이지는 '국내 대표 테크 에듀' 전문 기업입니다.",
   aboutBody: '(주)아이지는 스마트팩토리, 로봇, 자동제어, 전기·전자, 반도체, 피지컬 AI 등 미래 산업 기술 분야의 교육 장비와 소프트웨어, 산업 기술 솔루션을 개발·공급하는 산업기술교육 전문기업입니다.\n\n교육 장비와 소프트웨어뿐만 아니라 온라인 교육 플랫폼과 오프라인 실습교육을 연계한 온·오프라인 통합 교육솔루션을 구축하여, 이론부터 시뮬레이션, 실제 장비 실습까지 연결되는 새로운 기술교육 환경을 만들어가고 있습니다.\n\n전국 대학, 특성화고, 공공기관 및 산업체 등 다양한 고객에게 교육·기술 솔루션을 제공하며 지속적으로 사업 영역을 확대하고 있으며, 국내를 넘어 글로벌 산업기술교육 기업으로의 성장과 2028년 상장을 목표로 빠르게 도약하고 있습니다.',
@@ -496,7 +483,7 @@ class Component extends DCLogic {
     const k = e.target.dataset.k, file = e.target.files && e.target.files[0];
     if (!file) return;
     const r = new FileReader();
-    r.onload = () => this.setState(s => ({ d: { ...s.d, [k]: r.result, imgFit: this.dropFit(s.d.imgFit, k) } }));
+    r.onload = () => this.setState(s => ({ d: { ...s.d, [k]: r.result, imgFit: { ...s.d.imgFit, [k]: FIT0 } } }));
     r.readAsDataURL(file);
   };
   // 파일 입력칸을 비워야 삭제 후 같은 파일을 다시 골라도 change 이벤트가 발생한다
@@ -509,28 +496,15 @@ class Component extends DCLogic {
   removeImg = (e) => {
     const k = e.currentTarget.dataset.k;
     this.clearFileInputs([k]);
-    this.setState(s => ({ d: { ...s.d, [k]: '', imgFit: this.dropFit(s.d.imgFit, k) } }));
+    this.setState(s => ({ d: { ...s.d, [k]: '', imgFit: { ...s.d.imgFit, [k]: FIT0 } } }));
   };
   onFit = (e) => {
     const { k, f } = e.target.dataset, v = +e.target.value;
-    this.setState(s => ({ d: { ...s.d, imgFit: { ...s.d.imgFit, [s.d.design + ':' + k]: { ...this.fitOf(k), [f]: v } } } }));
+    this.setState(s => ({ d: { ...s.d, imgFit: { ...s.d.imgFit, [k]: { ...FIT0, ...s.d.imgFit[k], [f]: v } } } }));
   };
   resetFit = (e) => {
     const k = e.currentTarget.dataset.k;
-    this.setState(s => ({ d: { ...s.d, imgFit: { ...s.d.imgFit, [s.d.design + ':' + k]: undefined } } }));
-  };
-  // 디자인마다 사진 틀 모양이 달라 조절값을 '디자인:이미지'별로 저장한다. 사진이 바뀌면 모두 지운다.
-  dropFit(all, k) {
-    return Object.fromEntries(Object.entries(all).filter(([key]) => !key.endsWith(':' + k)));
-  }
-  // 조절한 값이 없으면 기본 사진은 디자인별 기본 위치, 올린 사진은 가운데를 쓴다
-  fitOf(k) {
-    const d = this.state.d;
-    return { ...FIT0, ...(d.imgFit[d.design + ':' + k] || (d[k].startsWith('data:') ? null : (IEG_DESIGNS.fit[d.design] || {})[k])) };
-  }
-  pickDesign = (e) => {
-    const design = e.currentTarget.dataset.design;
-    this.setState(s => ({ d: { ...s.d, design } }));
+    this.setState(s => ({ d: { ...s.d, imgFit: { ...s.d.imgFit, [k]: FIT0 } } }));
   };
   addJob = () => this.setState(s => ({ d: { ...s.d, jobs: [...s.d.jobs, { title: '새 직무명', empType: '정규직', career: '신입 / 경력', headcount: '0명', edu: '대졸 이상', duties: '', require: '', prefer: '', location: '' }] } }));
   addStep = () => this.setState(s => ({ d: { ...s.d, steps: [...s.d.steps, { name: '새 단계' }] } }));
@@ -542,7 +516,7 @@ class Component extends DCLogic {
   reset = () => {
     if (!confirm('초기 예시 데이터로 되돌릴까요?')) return;
     this.clearFileInputs(IMG_KEYS);
-    this.setState(s => ({ d: { ...DEFAULTS(), design: s.d.design } }));
+    this.setState({ d: DEFAULTS() });
   };
 
   exportData = () => {
@@ -572,7 +546,7 @@ class Component extends DCLogic {
       node.querySelectorAll('img[data-fit]').forEach(img => {
         const w = img.offsetWidth, h = img.offsetHeight, nw = img.naturalWidth, nh = img.naturalHeight;
         if (!nw || !nh) return;
-        const { x, y } = this.fitOf(img.dataset.fit);
+        const { x, y } = { ...FIT0, ...this.state.d.imgFit[img.dataset.fit] };
         const r = Math.max(w / nw, h / nh), iw = nw * r, ih = nh * r;
         boxes[img.dataset.fit] = {
           width: iw + 'px', height: ih + 'px', objectFit: 'fill',
@@ -580,7 +554,7 @@ class Component extends DCLogic {
         };
       });
       const canvas = await window.html2canvas(node, {
-        scale: 3, backgroundColor: IEG_DESIGNS.bg[this.state.d.design] || '#ffffff', useCORS: true, logging: false,
+        scale: 3, backgroundColor: '#DFE9FF', useCORS: true, logging: false,
         width: node.offsetWidth, height: node.offsetHeight,
         windowWidth: node.scrollWidth, windowHeight: node.scrollHeight,
         // html2canvas는 background-clip:text를 못 그려 글자 뒤에 네모가 생긴다. 저장본에서만 단색으로 바꾼다.
@@ -605,7 +579,7 @@ class Component extends DCLogic {
   imgEl(k) {
     const src = this.state.d[k];
     if (!src) return null;
-    const { z, x, y } = this.fitOf(k);
+    const { z, x, y } = { ...FIT0, ...this.state.d.imgFit[k] };
     return React.createElement('div', { style: { position: 'relative', width: '100%', height: '100%', overflow: 'hidden' } },
       React.createElement('img', { src, alt: '', 'data-fit': k, style: {
         position: 'absolute', width: z + '%', height: z + '%', maxWidth: 'none',
@@ -623,22 +597,9 @@ class Component extends DCLogic {
       React.createElement('div', { style: { ...layer, background: 'linear-gradient(180deg,rgba(11,16,48,.55) 0%,rgba(11,16,48,.68) 50%,rgba(7,10,34,.78) 100%)' } }));
   }
 
-  designPicker() {
-    const h = React.createElement;
-    return h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 8 } }, IEG_DESIGNS.list.map(({ id, name }) => {
-      const on = id === this.state.d.design;
-      return h('button', { key: id, type: 'button', 'data-design': id, 'aria-pressed': on, onClick: this.pickDesign, style: {
-        padding: 4, borderRadius: 8, cursor: 'pointer', fontSize: 11, fontWeight: 700, letterSpacing: '-.03em',
-        border: '2px solid ' + (on ? '#3B7CFF' : '#e3e3e6'), background: on ? '#EFF4FF' : '#fff', color: '#1B2340',
-      } },
-        h('img', { src: `assets/design-${id}.jpg`, alt: '', style: { display: 'block', width: '100%', aspectRatio: '3/4', borderRadius: 4, marginBottom: 6 } }),
-        name);
-    }));
-  }
-
   fitControls(k) {
     if (!this.state.d[k]) return null;
-    const h = React.createElement, fit = this.fitOf(k);
+    const h = React.createElement, fit = { ...FIT0, ...this.state.d.imgFit[k] };
     const row = (f, label, min, max) => h('label', { key: f, style: { display: 'flex', alignItems: 'center', gap: 8, fontSize: 11, fontWeight: 700, color: '#777' } },
       h('span', { style: { width: 26 } }, label),
       h('input', { type: 'range', min, max, step: 1, value: fit[f], 'data-k': k, 'data-f': f, onChange: this.onFit, style: { flex: 1, minWidth: 0, accentColor: '#3B7CFF' } }),
@@ -735,8 +696,6 @@ class Component extends DCLogic {
     return {
       d, open, dlLabel: this.state.dl ? '생성 중…' : 'PNG 다운로드',
       poster: this.poster,
-      designPicker: this.designPicker(), isNavy: d.design === 'navy' ? '1' : '',
-      altDesign: d.design === 'navy' ? null : IEG_DESIGNS.render(d.design, d, { h: React.createElement, photo: (k) => this.imgEl(k) }),
       onField: this.onField, onArr: this.onArr, onImg: this.onImg, removeImg: this.removeImg,
       removeItem: this.removeItem, addJob: this.addJob, addStep: this.addStep, addRevenue: this.addRevenue,
       toggle: this.toggle, reset: this.reset, downloadPng: this.downloadPng, exportData: this.exportData,
