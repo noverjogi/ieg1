@@ -49,7 +49,7 @@
       </button>
       <sc-if value="{{ open.basic }}" hint-placeholder-val="{{ true }}">
       <div style="padding:0 22px 20px;display:flex;flex-direction:column;gap:12px;">
-        <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">상단 라벨 (검정 알약)</label><input data-k="recruitLabel" value="{{ d.recruitLabel }}" onInput="{{ onField }}" placeholder="예: 2026 (주)아이지 채용" style="width:100%;padding:10px 12px;border:1px solid #e3e3e6;border-radius:8px;font-size:13px;color:#333;" /></div>
+        <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">상단 라벨 (검정 알약)</label><input data-k="recruitLabel" value="{{ d.recruitLabel }}" onInput="{{ onField }}" placeholder="예: 2027 (주)아이지 채용" style="width:100%;padding:10px 12px;border:1px solid #e3e3e6;border-radius:8px;font-size:13px;color:#333;" /></div>
         <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">대형 타이틀 (줄바꿈 가능)</label><textarea data-k="mainTitle" onInput="{{ onField }}" value="{{ d.mainTitle }}" placeholder="예: 미래 산업을 함께 만들 동료" style="width:100%;min-height:66px;padding:10px 12px;border:1px solid #e3e3e6;border-radius:8px;font-size:13px;color:#333;line-height:1.5;"></textarea></div>
         <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">서브 문구</label><input data-k="heroSub" value="{{ d.heroSub }}" onInput="{{ onField }}" placeholder="예: IEG와 함께 성장할 새로운 인재를 찾습니다!" style="width:100%;padding:10px 12px;border:1px solid #e3e3e6;border-radius:8px;font-size:13px;color:#333;" /></div>
         <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">모집 직무 태그</label><input data-k="jobHeadline" value="{{ d.jobHeadline }}" onInput="{{ onField }}" placeholder="예: 스마트팩토리 제어설계 엔지니어 채용" style="width:100%;padding:10px 12px;border:1px solid #e3e3e6;border-radius:8px;font-size:13px;color:#333;" /></div>
@@ -197,7 +197,7 @@
       <sc-if value="{{ open.apply }}" hint-placeholder-val="{{ true }}">
       <div style="padding:0 22px 24px;display:flex;flex-direction:column;gap:12px;">
         <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">CTA 헤드라인 (줄바꿈 가능)</label><textarea data-k="applyHeadline" onInput="{{ onField }}" value="{{ d.applyHeadline }}" style="width:100%;min-height:56px;padding:10px 12px;border:1px solid #e3e3e6;border-radius:8px;font-size:13px;color:#333;line-height:1.5;"></textarea></div>
-        <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">지원 기간</label><input data-k="applyPeriod" value="{{ d.applyPeriod }}" onInput="{{ onField }}" placeholder="2026.00.00 ~ 채용시" style="width:100%;padding:10px 12px;border:1px solid #e3e3e6;border-radius:8px;font-size:13px;color:#333;" /></div>
+        <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">지원 기간</label><input data-k="applyPeriod" value="{{ d.applyPeriod }}" onInput="{{ onField }}" placeholder="2027.00.00 ~ 채용시" style="width:100%;padding:10px 12px;border:1px solid #e3e3e6;border-radius:8px;font-size:13px;color:#333;" /></div>
         <div><label style="display:block;font-size:11px;font-weight:700;color:#777;margin-bottom:5px;">지원 방법</label><input data-k="applyMethod" value="{{ d.applyMethod }}" onInput="{{ onField }}" placeholder="사람인 / 잡코리아 / 이메일" style="width:100%;padding:10px 12px;border:1px solid #e3e3e6;border-radius:8px;font-size:13px;color:#333;" /></div>
       </div>
       </sc-if>
@@ -391,7 +391,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 const DEFAULTS = () => ({
-  recruitLabel: '2026년 아이지',
+  recruitLabel: '2027년 아이지',
   mainTitle: '직원 채용 공고',
   heroSub: '(주)아이지에서 크리에이티브한 인재를 기다립니다',
   jobHeadline: '',
@@ -439,7 +439,7 @@ const DEFAULTS = () => ({
   processHeadline: '전형 절차',
   steps: [ { name: '서류' }, { name: '면접 1차' }, { name: '면접 2차' }, { name: '최종 합격' } ],
   applyHeadline: '',
-  applyPeriod: '2026.08.01 ~ 채용시',
+  applyPeriod: '2027.01.01 ~ 채용시',
   applyMethod: '사람인 지원',
 });
 
